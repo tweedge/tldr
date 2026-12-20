@@ -36,9 +36,9 @@ tldr --config config.toml --once
 
 TLDR needs an unfiltered path to TCP port 53 to transfer zones; many networks intercept it and answer `REFUSED`, which makes every transfer fail silently while discovery (DNS-over-HTTPS on 443) keeps working. See [deploy/README.md](deploy/README.md) for the detail.
 
-A scratch-based, static musl image is published to `ghcr.io/tweedge/tldr` (linux/amd64, linux/arm64) for hosts that prefer containers; [compose.yaml](compose.yaml) wires it up with the config read-only at `/config/config.toml` and the archive at `/data`.
+## Watchdog
 
-## Common options
+Because TLDR only pages on *changes*, a dead or quietly-broken instance would otherwise look like silence. To guard against failure, every completed cycle writes `heartbeat.json` beside the archive, and a `tldr --check-health` timer (every 30 min) sends a high-priority Pushover alert and exits 75 if the heartbeat is older than `[health] max_age` (default 3h). This catches crashes, hangs, and a network that starts filtering port 53. See `deploy/README.md`.
 
 - `--once` (the default) runs one cycle and exits; `--daemon` runs continuously with `--interval-secs` between cycles (default 3600, minimum 60).
 - `--dry-run` validates configuration and discovery without transferring; `--json` prints a machine-readable report.
@@ -60,7 +60,7 @@ TLDR only pages on changes, so a dead instance looks like silence. Every complet
 
 ## Credits
 
-Originally a fork of [mandatoryprogrammer/TLDR](https://github.com/mandatoryprogrammer/TLDR). See also [monoidic/TLDR2](https://github.com/monoidic/TLDR2) and [flotwig/TLDR-2](https://github.com/flotwig/TLDR-2) for prior art.
+This was inspired by [mandatoryprogrammer/TLDR](https://github.com/mandatoryprogrammer/TLDR) and the works it inspired too: [monoidic/TLDR2](https://github.com/monoidic/TLDR2) and [flotwig/TLDR-2](https://github.com/flotwig/TLDR-2).
 
 ## License
 
