@@ -1,5 +1,11 @@
 # tldr
 
+[![License](https://img.shields.io/github/license/tweedge/tldr)](https://github.com/tweedge/tldr)
+[![CI](https://github.com/tweedge/tldr/actions/workflows/ci.yml/badge.svg)](https://github.com/tweedge/tldr/actions/workflows/ci.yml)
+[![hey i'm tweedge](https://chris.partridge.tech/images/badges/blog.svg)](https://chris.partridge.tech)
+[![i do nerd stuff](https://chris.partridge.tech/images/badges/mastodon.svg)](https://cybersecurity.theater/@tweedge)
+[![come say hi](https://chris.partridge.tech/images/badges/bluesky.svg)](https://bsky.app/profile/tweedge.net)
+
 *A continuously updated historical DNS zone-transfer archive.*
 
 TLDR periodically attempts [DNS zone transfers (AXFR)](https://en.wikipedia.org/wiki/DNS_zone_transfer) against the [root nameservers](https://en.wikipedia.org/wiki/Root_name_server) and every TLD, archives the resulting zones, and alerts on *significant* changes. It is a Rust rewrite of the original Python `scan.py`, adding compression, deduplication, 30-day retention, and noise-filtered Pushover notifications.
