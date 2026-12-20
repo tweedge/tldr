@@ -87,9 +87,9 @@ tldr --config config.toml --check-health    # dead-man's-switch check
 
 `--daemon` runs in the foreground; `--interval-secs` overrides the default 3600.
 
-## Watchdog: will it tell me if it stops?
+## Watchdog
 
-Yes. Because TLDR only pages on *changes*, a dead or quietly-broken instance would otherwise look like silence. Every completed cycle writes `heartbeat.json` beside the archive, and a `tldr --check-health` timer (every 30 min) sends a high-priority Pushover alert and exits 75 if the heartbeat is older than `[health] max_age` (default 3h). This catches crashes, hangs, and a network that starts filtering port 53. See `deploy/README.md`.
+Because TLDR only pages on *changes*, a dead or quietly-broken instance would otherwise look like silence. To guard against failure, every completed cycle writes `heartbeat.json` beside the archive, and a `tldr --check-health` timer (every 30 min) sends a high-priority Pushover alert and exits 75 if the heartbeat is older than `[health] max_age` (default 3h). This catches crashes, hangs, and a network that starts filtering port 53. See `deploy/README.md`.
 
 ## Deployment
 
@@ -120,7 +120,7 @@ See `AGENTS.md` for environment gotchas (port 53 interception is the big one) an
 
 ## Credits
 
-Originally a fork of [mandatoryprogrammer/TLDR](https://github.com/mandatoryprogrammer/TLDR) by way of [tweedge/tldr](https://github.com/tweedge/tldr). See also [monoidic/TLDR2](https://github.com/monoidic/TLDR2) and [flotwig/TLDR-2](https://github.com/flotwig/TLDR-2) for prior art.
+This was inspired by [mandatoryprogrammer/TLDR](https://github.com/mandatoryprogrammer/TLDR) and the works it inspired too: [monoidic/TLDR2](https://github.com/monoidic/TLDR2) and [flotwig/TLDR-2](https://github.com/flotwig/TLDR-2).
 
 ## License
 
